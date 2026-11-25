@@ -1994,20 +1994,26 @@
         let savedDirectly = false;
         if (savedDirectoryHandle) {
           try {
-            const opts = { mode: 'readwrite' };
-            if ((await savedDirectoryHandle.queryPermission(opts)) !== 'granted') {
-              if ((await savedDirectoryHandle.requestPermission(opts)) !== 'granted') {
-                throw new Error('Permission denied');
+            const savePromise = (async () => {
+              const opts = { mode: 'readwrite' };
+              const permission = await savedDirectoryHandle.queryPermission(opts);
+              if (permission !== 'granted') {
+                const req = await savedDirectoryHandle.requestPermission(opts);
+                if (req !== 'granted') throw new Error('Permission denied');
               }
-            }
-            const fileHandle = await savedDirectoryHandle.getFileHandle(fileName, { create: true });
-            const writable = await fileHandle.createWritable();
-            const pdfBlob = doc.output('blob');
-            await writable.write(pdfBlob);
-            await writable.close();
-            savedDirectly = true;
+              const fileHandle = await savedDirectoryHandle.getFileHandle(fileName, { create: true });
+              const writable = await fileHandle.createWritable();
+              const pdfBlob = doc.output('blob');
+              await writable.write(pdfBlob);
+              await writable.close();
+              return true;
+            })();
+
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 2500));
+            savedDirectly = await Promise.race([savePromise, timeoutPromise]);
           } catch (e) {
-            console.warn('Direct folder save failed, fallback to browser download:', e);
+            console.warn('Direct folder save skipped/failed, fallback to browser download:', e);
+            savedDirectly = false;
           }
         }
 
