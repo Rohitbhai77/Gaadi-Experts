@@ -255,7 +255,7 @@
     }
   </style>
 </head>
-<body class="min-h-full flex flex-col text-slate-800 pb-28">
+<body class="h-screen overflow-hidden flex flex-col text-slate-800 bg-slate-900">
 
   <!-- Full Screen Landing Intro Animation -->
   <div id="welcomeModal" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030712] text-white px-4 transition-all duration-700 overflow-hidden">
@@ -287,56 +287,93 @@
   <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-30 border-b border-indigo-700 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-3 py-3 sm:px-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
       <div class="flex items-center gap-3 shrink-0">
-        <div>
-          <div class="flex items-center gap-3">
-            <img src="favicon.png" alt="Favicon" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-md border border-indigo-500/50 dynamic-favicon" onerror="this.onerror=null; this.style.display='none';">
-            <span class="text-2xl sm:text-3xl font-extrabold tracking-wider uppercase gaadi-expert-effect">GAADI EXPERTS</span>
+        <button type="button" onclick="window.location.reload()" class="flex items-center gap-3.5 group cursor-pointer text-left bg-transparent border-0 p-0" title="Refresh Page">
+          <img src="favicon.png" alt="Favicon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 shadow-lg border-2 border-indigo-400/70 dynamic-favicon transition-transform group-hover:scale-105 duration-300" onerror="this.onerror=null; this.style.display='none';">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl sm:text-3xl font-extrabold tracking-wider uppercase gaadi-expert-effect">GAADI EXPERTS</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-800/80 group-hover:bg-rose-600 text-indigo-200 group-hover:text-white border border-indigo-600 transition shadow-sm" title="Refresh">
+                <i class="ph ph-arrow-clockwise text-base group-hover:rotate-180 transition-transform duration-500"></i>
+              </span>
+            </div>
+            <p class="text-xs text-indigo-200 font-medium">Vehicle Claim PDF Generator & Inspection Report</p>
           </div>
-          <p class="text-xs text-indigo-200 font-medium">Vehicle Claim PDF Generator & Inspection Report</p>
-        </div>
+        </button>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-start xl:justify-end">
-        <!-- Home Button -->
-        <a href="index.html" onclick="event.preventDefault(); window.location.href = window.location.pathname.includes('/Gaadi-Experts/') ? '/Gaadi-Experts/index.html' : 'index.html';" class="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-indigo-800 hover:bg-indigo-900 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-medium transition duration-200 border border-indigo-700 shadow-sm cursor-pointer shrink-0" title="Home">
-          <i class="ph ph-house text-base text-indigo-200"></i>
-          <span>Home</span>
-        </a>
+        <!-- Settings Dropdown -->
+        <div class="relative">
+          <button id="settingsDropdownBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-indigo-800 hover:bg-indigo-900 text-white px-3 py-1.5 sm:px-3 sm:py-2 rounded-xl font-medium transition duration-200 border border-indigo-700 shadow-sm cursor-pointer shrink-0" title="Settings">
+            <i class="ph ph-gear text-base text-indigo-200"></i>
+            <span>Settings</span>
+            <i class="ph ph-caret-down text-xs text-indigo-300 transition-transform duration-200" id="settingsCaret"></i>
+          </button>
 
-        <!-- Folder Selector Button -->
-        <button id="folderSelectBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-indigo-800 hover:bg-indigo-900 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-medium transition duration-200 border border-indigo-700 shadow-sm cursor-pointer shrink-0" title="Select Download Folder for all PDFs">
-          <i class="ph ph-folder-open text-base text-indigo-200"></i>
-          <span id="folderNameDisplay" class="truncate max-w-[90px] sm:max-w-[120px]">PDF'S</span>
-        </button>
+          <!-- Dropdown Menu -->
+          <div id="settingsMenu" class="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 hidden flex flex-col gap-2">
+            <!-- Folder Selector Button inside Settings -->
+            <button id="folderSelectBtn" type="button" class="w-full flex items-center justify-between gap-2 text-xs sm:text-sm bg-slate-50 hover:bg-slate-100 text-slate-800 px-3 py-2 rounded-xl font-medium transition duration-200 border border-slate-200 shadow-sm cursor-pointer">
+              <span class="flex items-center gap-2 truncate">
+                <i class="ph ph-folder-open text-base text-indigo-600"></i>
+                <span id="folderNameDisplay" class="truncate max-w-[120px]">PDF'S</span>
+              </span>
+              <span class="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-semibold">Folder</span>
+            </button>
 
-        <!-- Export Excel Button -->
-        <button id="exportExcelBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-medium transition duration-200 border border-emerald-500 shadow-sm cursor-pointer shrink-0" title="Export all submitted records from cloud to Excel">
-          <i class="ph-bold ph-file-xls text-base"></i>
-          <span class="hidden md:inline">Export Excel</span>
-          <span class="md:hidden">Excel</span>
-          <span id="excelBadgeCount" class="bg-emerald-900/60 text-[11px] px-1.5 py-0.5 rounded-full font-bold ml-0.5">...</span>
-        </button>
+            <!-- Export Excel Button inside Settings -->
+            <button id="exportExcelBtn" type="button" class="w-full flex items-center justify-between gap-2 text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2.5 rounded-xl font-bold transition duration-200 shadow-md shadow-emerald-500/20 border border-emerald-500 cursor-pointer">
+              <span class="flex items-center gap-2">
+                <i class="ph-bold ph-file-xls text-base text-white"></i>
+                <span>Export Excel</span>
+              </span>
+              <span id="excelBadgeCount" class="bg-white text-emerald-700 text-[11px] px-2 py-0.5 rounded-full font-extrabold">...</span>
+            </button>
 
-        <!-- ZIP Button -->
-        <a href="Vehicle_PDF_Finder_ZIP_Maker.html" onclick="event.preventDefault(); window.location.href = window.location.pathname.includes('/Gaadi-Experts/') ? '/Gaadi-Experts/Vehicle_PDF_Finder_ZIP_Maker.html' : 'Vehicle_PDF_Finder_ZIP_Maker.html';" id="zipMakerBtn" class="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-medium transition duration-200 border border-amber-500 shadow-sm cursor-pointer shrink-0" title="ZIP Maker">
-          <i class="ph ph-file-zip text-base"></i>
-          <span>ZIP</span>
-        </a>
+            <!-- ZIP Button inside Settings -->
+            <a href="Vehicle_PDF_Finder_ZIP_Maker.html" onclick="event.preventDefault(); window.location.href = window.location.pathname.includes('/Gaadi-Experts/') ? '/Gaadi-Experts/Vehicle_PDF_Finder_ZIP_Maker.html' : 'Vehicle_PDF_Finder_ZIP_Maker.html';" id="zipMakerBtn" class="w-full flex items-center justify-between gap-2 text-xs sm:text-sm bg-amber-50 hover:bg-amber-100 text-amber-900 px-3 py-2 rounded-xl font-medium transition duration-200 border border-amber-200 shadow-sm cursor-pointer">
+              <span class="flex items-center gap-2">
+                <i class="ph ph-file-zip text-base text-amber-600"></i>
+                <span>ZIP Maker</span>
+              </span>
+              <i class="ph ph-arrow-square-out text-xs text-amber-700"></i>
+            </a>
 
-        <!-- Theme Selector -->
-        <div class="inline-flex items-center gap-1 bg-indigo-800 text-white px-2 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-indigo-700 shadow-sm shrink-0">
-          <label for="themeSelector" class="text-xs text-indigo-200 font-medium hidden lg:inline">Theme:</label>
-          <select id="themeSelector" onchange="switchTheme(this.value)" class="bg-transparent text-white text-xs sm:text-sm outline-none cursor-pointer transition">
-            <option value="indigo">Indigo</option>
-            <option value="emerald">Emerald</option>
-            <option value="blue">Blue</option>
-            <option value="rose">Rose</option>
-            <option value="amber">Amber</option>
-            <option value="slate">Slate</option>
-          </select>
+            <!-- Theme Selector inside Settings with Hover Preview -->
+            <div class="relative" id="themeDropdownContainer">
+              <button id="themeDropdownBtn" type="button" class="w-full flex items-center justify-between gap-2 bg-slate-50 hover:bg-slate-100 text-slate-800 px-3 py-2 rounded-xl border border-slate-200 shadow-sm text-xs font-semibold cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i class="ph ph-palette text-base text-indigo-600"></i>
+                  <span>Theme: <span id="currentThemeDisplay" class="capitalize font-bold text-indigo-600">Indigo</span></span>
+                </span>
+                <i class="ph ph-caret-down text-xs text-slate-500"></i>
+              </button>
+              
+              <div id="themeListPopover" class="absolute left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 z-50 hidden flex flex-col gap-1">
+                <div data-theme="indigo" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-indigo-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#6366f1]"></span>Indigo</span>
+                </div>
+                <div data-theme="emerald" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-emerald-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#10b981]"></span>Emerald</span>
+                </div>
+                <div data-theme="blue" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-blue-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#3b82f6]"></span>Blue</span>
+                </div>
+                <div data-theme="rose" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-rose-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#f43f5e]"></span>Rose</span>
+                </div>
+                <div data-theme="amber" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-amber-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#f59e0b]"></span>Amber</span>
+                </div>
+                <div data-theme="slate" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-slate-100 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#64748b]"></span>Slate</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Reset Form Button -->
-        <button id="resetBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-indigo-800 hover:bg-rose-600 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-medium transition duration-200 border border-indigo-700 shadow-sm cursor-pointer shrink-0" title="Reset Form">
+        <button id="resetBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm bg-indigo-800 hover:bg-red-600 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl font-medium transition duration-200 border border-indigo-700 hover:border-red-500 shadow-sm hover:shadow-red-500/30 cursor-pointer shrink-0" title="Reset Form">
           <i class="ph ph-arrow-counter-clockwise text-base"></i>
           <span class="hidden md:inline">Reset Form</span>
           <span class="md:hidden">Reset</span>
@@ -353,30 +390,30 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8">
-    <form id="reportForm" class="space-y-8" onsubmit="event.preventDefault();">
+  <main class="flex-1 max-w-6xl w-full mx-auto p-2 sm:p-4 overflow-hidden flex flex-col justify-center">
+    <form id="reportForm" class="space-y-3 sm:space-y-4 my-auto" onsubmit="event.preventDefault();">
       
       <!-- Top Grid: Form Details -->
-      <div class="moving-dash-border p-6 sm:p-10 transition-all">
-        <div class="flex items-center justify-between pb-5 mb-8 border-b border-slate-200/80 bg-gradient-to-r from-slate-50/80 via-indigo-50/30 to-transparent -mx-6 sm:-mx-10 -mt-6 sm:-mt-10 p-6 sm:px-10 rounded-t-[1.25rem]">
+      <div class="moving-dash-border p-4 sm:p-6 transition-all">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200/80 bg-gradient-to-r from-slate-50/80 via-indigo-50/30 to-transparent -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 p-4 sm:px-6 rounded-t-[1.25rem]">
           <div class="flex items-center gap-3.5">
-            <img src="favicon.png" alt="Favicon" class="w-12 h-12 rounded-full object-cover shrink-0 shadow-lg shadow-indigo-500/40 dynamic-favicon" onerror="this.onerror=null; this.style.display='none';">
+            <img src="favicon.png" alt="Favicon" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-lg shadow-indigo-500/40 dynamic-favicon" onerror="this.onerror=null; this.style.display='none';">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Vehicle & Claim Information</h2>
-              <p class="text-xs sm:text-sm text-slate-500 font-medium">Enter accurate vehicle details and claim reference data</p>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Vehicle & Claim Information</h2>
+              <p class="text-xs text-slate-500 font-medium">Enter accurate vehicle details and claim reference data</p>
             </div>
           </div>
-          <span class="text-xs font-bold px-3 py-1.5 bg-indigo-100/80 text-indigo-800 rounded-xl border border-indigo-200 shadow-sm">Page 1 Details</span>
+          <span class="text-xs font-bold px-3 py-1 bg-indigo-100/80 text-indigo-800 rounded-xl border border-indigo-200 shadow-sm">Page 1 Details</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           <!-- Claim Number -->
           <div>
             <label for="claimNumber" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
               Claim Number <span class="text-rose-500 font-bold">*</span>
             </label>
             <input type="text" id="claimNumber" list="claimNumberList" required placeholder="e.g. CLM-2024-9842" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
+              class="w-full uppercase px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
             <datalist id="claimNumberList"></datalist>
           </div>
 
@@ -422,7 +459,7 @@
               Make <span class="text-rose-500 font-bold">*</span>
             </label>
             <input type="text" id="vehicleMake" list="vehicleMakeList" required placeholder="e.g. Hyundai" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
+              class="w-full uppercase px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
             <datalist id="vehicleMakeList"></datalist>
           </div>
 
@@ -432,7 +469,7 @@
               Model <span class="text-rose-500 font-bold">*</span>
             </label>
             <input type="text" id="vehicleModel" list="vehicleModelList" required placeholder="e.g. Creta" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
+              class="w-full uppercase px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
             <datalist id="vehicleModelList"></datalist>
           </div>
 
@@ -442,7 +479,7 @@
               Variant <span class="text-rose-500 font-bold">*</span>
             </label>
             <input type="text" id="vehicleVariant" list="vehicleVariantList" required placeholder="e.g. SX" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
+              class="w-full uppercase px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
             <datalist id="vehicleVariantList"></datalist>
           </div>
 
@@ -594,7 +631,7 @@
               Location / Address <span class="text-rose-500 font-bold">*</span>
             </label>
             <input type="text" id="location" list="locationList" required placeholder="e.g. Workshop / Dealership Address with Pin code & City" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
+              class="w-full uppercase px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
             <datalist id="locationList"></datalist>
           </div>
 
@@ -1143,8 +1180,11 @@
       if (save) {
         localStorage.setItem('gaadi_theme', newTheme);
       }
-      const themeSelector = document.getElementById('themeSelector');
-      if (themeSelector) themeSelector.value = newTheme;
+      const currentThemeDisplay = document.getElementById('currentThemeDisplay');
+      if (currentThemeDisplay) {
+        currentThemeDisplay.textContent = newTheme;
+        currentThemeDisplay.className = `capitalize font-bold text-${newTheme}-600`;
+      }
     }
 
     function updateFieldGlow(el) {
@@ -1275,6 +1315,54 @@
       if (savedTheme !== 'indigo') {
         switchTheme(savedTheme, false);
       }
+      const currentThemeDisplay = document.getElementById('currentThemeDisplay');
+      if (currentThemeDisplay) {
+        currentThemeDisplay.textContent = savedTheme;
+        currentThemeDisplay.className = `capitalize font-bold text-${savedTheme}-600`;
+      }
+
+      // Theme dropdown & hover preview handlers
+      const themeDropdownBtn = document.getElementById('themeDropdownBtn');
+      const themeListPopover = document.getElementById('themeListPopover');
+      if (themeDropdownBtn && themeListPopover) {
+        themeDropdownBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          themeListPopover.classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          if (!themeDropdownBtn.contains(e.target) && !themeListPopover.contains(e.target)) {
+            themeListPopover.classList.add('hidden');
+          }
+        });
+      }
+
+      document.querySelectorAll('.theme-option').forEach(opt => {
+        const themeVal = opt.getAttribute('data-theme');
+        opt.addEventListener('mouseenter', () => {
+          switchTheme(themeVal, false);
+          if (currentThemeDisplay) currentThemeDisplay.textContent = themeVal;
+        });
+        opt.addEventListener('click', () => {
+          switchTheme(themeVal, true);
+          if (currentThemeDisplay) {
+            currentThemeDisplay.textContent = themeVal;
+            currentThemeDisplay.className = `capitalize font-bold text-${themeVal}-600`;
+          }
+          themeListPopover.classList.add('hidden');
+        });
+      });
+
+      const themeDropdownContainer = document.getElementById('themeDropdownContainer');
+      if (themeDropdownContainer) {
+        themeDropdownContainer.addEventListener('mouseleave', () => {
+          const activeTheme = localStorage.getItem('gaadi_theme') || 'indigo';
+          switchTheme(activeTheme, false);
+          if (currentThemeDisplay) {
+            currentThemeDisplay.textContent = activeTheme;
+            currentThemeDisplay.className = `capitalize font-bold text-${activeTheme}-600`;
+          }
+        });
+      }
       initFolderSelection();
       updateExcelBadge();
       loadSuggestions();
@@ -1287,6 +1375,17 @@
       formInputs.forEach(el => {
         el.classList.add('hover-dash');
         updateFieldGlow(el);
+        if (el.tagName === 'INPUT' && el.type === 'text') {
+          el.classList.add('uppercase');
+          el.style.textTransform = 'uppercase';
+          el.addEventListener('input', () => {
+            const start = el.selectionStart;
+            const end = el.selectionEnd;
+            el.value = el.value.toUpperCase();
+            el.setSelectionRange(start, end);
+            updateFieldGlow(el);
+          });
+        }
         el.addEventListener('input', () => updateFieldGlow(el));
         el.addEventListener('change', () => updateFieldGlow(el));
         el.addEventListener('blur', () => {
@@ -2215,6 +2314,30 @@
       } catch (err) {
         console.error('Schedule check error:', err);
       }
+    }
+
+    // --- SETTINGS DROPDOWN TOGGLE ---
+    const settingsDropdownBtn = document.getElementById('settingsDropdownBtn');
+    const settingsMenu = document.getElementById('settingsMenu');
+    const settingsCaret = document.getElementById('settingsCaret');
+
+    if (settingsDropdownBtn && settingsMenu) {
+      settingsDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        settingsMenu.classList.toggle('hidden');
+        if (settingsCaret) {
+          settingsCaret.classList.toggle('rotate-180');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!settingsDropdownBtn.contains(e.target) && !settingsMenu.contains(e.target)) {
+          settingsMenu.classList.add('hidden');
+          if (settingsCaret) {
+            settingsCaret.classList.remove('rotate-180');
+          }
+        }
+      });
     }
 
     // Har 5 second me check hoga
