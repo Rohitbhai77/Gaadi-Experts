@@ -394,11 +394,11 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 pb-28 flex flex-col">
+  <main class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 flex flex-col">
     <form id="reportForm" class="space-y-3 sm:space-y-4 my-4" onsubmit="event.preventDefault();">
       
       <!-- Top Grid: Form Details -->
-      <div class="moving-dash-border p-4 sm:p-6 transition-all">
+      <div class="moving-dash-border p-4 sm:p-6 mb-4 sm:mb-6 transition-all">
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200/80 bg-gradient-to-r from-slate-50/80 via-indigo-50/30 to-transparent -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 p-4 sm:px-6 rounded-t-[1.25rem]">
           <div class="flex items-center gap-3.5">
             <img src="favicon.png" alt="Favicon" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-lg shadow-indigo-500/40 dynamic-favicon" onerror="this.onerror=null; this.style.display='none';">
@@ -680,6 +680,8 @@
             </div>
           </div>
         </div>
+        <!-- Bottom Spacer to ensure location and photo upload are fully visible above sticky footer -->
+        <div class="h-56 sm:h-64"></div>
       </div>
 
       <!-- Action & Generation Area (Sticky Bottom Bar) -->
@@ -730,8 +732,8 @@
         </button>
       </div>
 
-      <div class="flex-1 overflow-hidden grid grid-cols-1 md:grid-cols-12 gap-4 p-4 sm:p-6 bg-slate-50/50">
-        <div class="md:col-span-4 bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col overflow-y-auto max-h-[75vh] md:max-h-[82vh]">
+      <div class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-4 p-4 sm:p-6 bg-slate-50/50">
+        <div class="md:col-span-4 sticky top-0 bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col self-start">
           <h4 class="text-sm sm:text-base font-bold text-slate-800 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
             <i class="ph-fill ph-car-profile text-indigo-600 text-lg"></i>
             Filled Vehicle & Claim Details
@@ -747,7 +749,7 @@
             </h4>
             <span class="text-xs text-indigo-600 font-semibold">Scroll down to check all photos</span>
           </div>
-          <div id="previewPhotosScrollContainer" class="flex-1 overflow-y-auto max-h-[72vh] md:max-h-[80vh] space-y-6 pr-2"></div>
+          <div id="previewPhotosScrollContainer" class="space-y-6 pr-2 pb-24"></div>
         </div>
       </div>
 
