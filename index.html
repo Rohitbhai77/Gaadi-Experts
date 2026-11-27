@@ -6,8 +6,10 @@
   <title>Vehicle Claim & Inspection PDF Report</title>
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png">
-  <!-- Google Fonts: Orbitron & Montserrat -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Orbitron & Montserrat & Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- jsPDF Library -->
@@ -68,6 +70,36 @@
       --theme-glow: rgba(100, 116, 139, 0.35);
       --theme-bg: rgba(241, 245, 249, 0.6);
     }
+    body[data-theme="purple"] {
+      --theme-color: #a855f7;
+      --theme-glow: rgba(168, 85, 247, 0.35);
+      --theme-bg: rgba(250, 245, 255, 0.6);
+    }
+    body[data-theme="violet"] {
+      --theme-color: #8b5cf6;
+      --theme-glow: rgba(139, 92, 246, 0.35);
+      --theme-bg: rgba(245, 243, 255, 0.6);
+    }
+    body[data-theme="cyan"] {
+      --theme-color: #06b6d4;
+      --theme-glow: rgba(6, 182, 212, 0.35);
+      --theme-bg: rgba(236, 254, 255, 0.6);
+    }
+    body[data-theme="teal"] {
+      --theme-color: #14b8a6;
+      --theme-glow: rgba(20, 184, 166, 0.35);
+      --theme-bg: rgba(240, 253, 250, 0.6);
+    }
+    body[data-theme="orange"] {
+      --theme-color: #f97316;
+      --theme-glow: rgba(249, 115, 22, 0.35);
+      --theme-bg: rgba(255, 247, 237, 0.6);
+    }
+    body[data-theme="fuchsia"] {
+      --theme-color: #d946ef;
+      --theme-glow: rgba(217, 70, 239, 0.35);
+      --theme-bg: rgba(253, 244, 255, 0.6);
+    }
 
     @keyframes simpleColorShift {
       0% { background-position: 0% 50%; }
@@ -93,18 +125,23 @@
     .gaadi-expert-effect {
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      color: #ffffff;
-      -webkit-text-fill-color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ef4444;
+      background: linear-gradient(180deg, #ff5c5c 0%, #dc2626 50%, #991b1b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-shadow: 
-        0 1px 0 #fca5a5,
-        0 2px 0 #ef4444,
-        0 3px 0 #dc2626,
-        0 4px 0 #b91c1c,
-        0 5px 0 #991b1b,
-        0 6px 10px rgba(0, 0, 0, 0.7),
-        0 0 20px rgba(239, 68, 68, 0.7);
+        0 1px 0 #ffffff,
+        0 2px 0 #fecdd3,
+        0 3px 0 #fda4af,
+        0 4px 0 #f43f5e,
+        0 5px 0 #be123c,
+        0 6px 1px rgba(0,0,0,0.4),
+        0 0 10px rgba(255,255,255,0.9),
+        0 6px 20px rgba(220, 38, 38, 0.6),
+        0 10px 30px rgba(245, 158, 11, 0.7);
       display: inline-block;
-      letter-spacing: 0.05em;
     }
 
     .luxury-automotive-title {
@@ -113,19 +150,20 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #ffffff;
-      -webkit-text-fill-color: #ffffff;
+      color: #ef4444;
+      background: linear-gradient(180deg, #ff5c5c 0%, #dc2626 50%, #991b1b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-shadow: 
-        0 1px 0 #fca5a5,
-        0 2px 0 #ef4444,
-        0 3px 0 #dc2626,
-        0 4px 0 #b91c1c,
-        0 5px 0 #991b1b,
-        0 6px 0 #7f1d1d,
-        0 7px 0 #450a0a,
-        0 8px 15px rgba(0, 0, 0, 0.85),
-        0 0 30px rgba(239, 68, 68, 0.8),
-        0 0 60px rgba(220, 38, 38, 0.4);
+        0 1px 0 #ffffff,
+        0 2px 0 #fecdd3,
+        0 3px 0 #fda4af,
+        0 4px 0 #f43f5e,
+        0 5px 0 #be123c,
+        0 6px 1px rgba(0,0,0,0.4),
+        0 0 10px rgba(255,255,255,0.9),
+        0 6px 20px rgba(220, 38, 38, 0.6),
+        0 10px 30px rgba(245, 158, 11, 0.7);
       position: relative;
       display: inline-block;
     }
@@ -241,13 +279,62 @@
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes introZoomIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(15px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 30px rgba(244,63,94,0.7)); }
+      50% { transform: translateY(-10px) scale(1.04); filter: drop-shadow(0 0 50px rgba(251,113,133,0.95)); }
+    }
+
+    @keyframes fluidTextShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash-logo {
+      animation: logoFloat 4s ease-in-out infinite;
+    }
+
+    .fluid-animated-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #ef4444;
+      background: linear-gradient(180deg, #ff5c5c 0%, #dc2626 50%, #991b1b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 
+        0 1px 0 #ffffff,
+        0 2px 0 #fecdd3,
+        0 3px 0 #fda4af,
+        0 4px 0 #f43f5e,
+        0 5px 0 #be123c,
+        0 6px 1px rgba(0,0,0,0.4),
+        0 0 10px rgba(255,255,255,0.9),
+        0 6px 20px rgba(220, 38, 38, 0.6),
+        0 10px 30px rgba(245, 158, 11, 0.7);
+      animation: slideUpFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      display: inline-block;
+    }
+
+    .signature-credit {
+      font-family: 'Great Vibes', cursive;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      transition: opacity 0.4s ease-in;
+    }
+    body.fonts-loaded .signature-credit {
+      opacity: 1;
     }
 
     .intro-container {
-      animation: introZoomIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slideUpFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes squareModalEnter {
@@ -262,28 +349,49 @@
 <body class="min-h-screen overflow-y-auto overflow-x-auto flex flex-col text-slate-800 bg-slate-900">
 
   <!-- Full Screen Landing Intro Animation -->
-  <div id="welcomeModal" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030712] text-white px-4 transition-all duration-700 overflow-hidden">
-    <div class="absolute -top-40 -left-40 w-[600px] h-[600px] bg-rose-600/15 rounded-full blur-[160px] pointer-events-none animate-pulse"></div>
-    <div class="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-red-600/15 rounded-full blur-[160px] pointer-events-none animate-pulse" style="animation-delay: 2s;"></div>
-    
-    <div class="relative z-10 max-w-4xl w-full mx-auto text-center flex flex-col items-center intro-container">
-      <div class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-slate-950/90 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-8 shadow-[0_0_30px_rgba(244,63,94,0.25)] backdrop-blur-md">
+  <div id="welcomeModal" class="fixed inset-0 z-50 flex flex-col justify-between bg-gradient-to-br from-[#020617] via-[#090d16] to-[#030712] text-white p-6 sm:p-12 transition-all duration-1000 overflow-hidden">
+    <!-- Ambient Lighting Effects -->
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-rose-600/15 rounded-full blur-[160px] pointer-events-none animate-pulse"></div>
+    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <!-- Top Area -->
+    <div class="w-full flex justify-between items-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-900/80 border border-rose-500/30 text-rose-300 text-xs font-semibold tracking-widest uppercase shadow-[0_0_20px_rgba(244,63,94,0.2)] backdrop-blur-md">
         <i class="ph-fill ph-sparkle text-rose-400 animate-spin"></i>
-        <span>Automotive Technology & Corporate Intro</span>
+        <span>Automotive Intelligence Suite</span>
+      </div>
+      <div class="text-xs font-mono text-slate-400 tracking-wider">v2.5 • High-End Edition</div>
+    </div>
+
+    <!-- Upper-Center Area: Logo + Luxury Automotive Title directly beneath -->
+    <div class="relative z-10 max-w-4xl w-full mx-auto text-center flex flex-col items-center justify-center intro-container -mt-6">
+      <!-- Main Brand Logo in Upper-Center (Significantly scaled up for prominence) -->
+      <div class="mb-6 relative">
+        <img src="favicon.png" alt="Gaadi Experts Logo" class="relative z-10 w-36 h-36 sm:w-48 sm:h-48 rounded-full object-cover splash-logo shadow-xl" onerror="this.style.display='none';">
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 mb-5">
-        <img src="favicon.png" alt="Gaadi Experts Favicon" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover drop-shadow-[0_0_25px_rgba(244,63,94,0.9)] border-2 border-rose-500/60 transition-transform hover:scale-105 duration-300" onerror="this.style.display='none';">
-        <h1 class="luxury-automotive-title">GAADI EXPERTS</h1>
-      </div>
+      <!-- Directly beneath logo: Reverted to original luxury automotive typography and motion effect -->
+      <h1 class="fluid-animated-title mb-3">GAADI EXPERTS</h1>
 
-      <p class="text-rose-200/90 text-sm sm:text-base font-medium tracking-wide mb-6">
+      <p class="text-rose-200/90 text-sm sm:text-base font-medium tracking-wide mb-3 max-w-xl mx-auto">
         Vehicle Claim PDF Generator & Professional Inspection Report
       </p>
 
-      <p class="text-slate-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed tracking-wide">
-        Welcome to Gaadi Experts Page. Loading advanced automotive diagnostic suite...
-      </p>
+      <div class="flex items-center justify-center gap-2 text-slate-400 text-xs sm:text-sm tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        <span>Loading advanced diagnostic tools & secure cloud database...</span>
+      </div>
+    </div>
+
+    <!-- Bottom Area: Fixed Signature Credit at Bottom-Right Corner -->
+    <div class="w-full flex justify-between items-end relative z-10">
+      <div class="text-xs text-slate-500 tracking-wider">
+        © 2026 Gaadi Experts. All Rights Reserved.
+      </div>
+      <div class="text-right">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold mb-0.5">Designed & Crafted By</p>
+        <p class="signature-credit text-3xl sm:text-4xl text-rose-400 drop-shadow-[0_0_15px_rgba(244,63,94,0.6)]">Rohit Raj</p>
+      </div>
     </div>
   </div>
 
@@ -292,7 +400,7 @@
     <div class="max-w-7xl mx-auto px-3 py-3 sm:px-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
       <div class="flex items-center gap-3 shrink-0">
         <button type="button" onclick="window.location.reload()" class="flex items-center gap-3.5 group cursor-pointer text-left bg-transparent border-0 p-0" title="Refresh Page">
-          <img src="favicon.png" alt="Favicon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 shadow-lg border-2 border-indigo-400/70 dynamic-favicon transition-transform group-hover:scale-105 duration-300" onerror="this.onerror=null; this.style.display='none';">
+          <img src="favicon.png" alt="Favicon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 shadow-lg dynamic-favicon transition-transform group-hover:scale-105 duration-300" onerror="this.onerror=null; this.style.display='none';">
           <div>
             <div class="flex items-center gap-2.5">
               <span class="text-2xl sm:text-3xl font-extrabold tracking-wider uppercase gaadi-expert-effect">GAADI EXPERTS</span>
@@ -352,7 +460,7 @@
                 <i class="ph ph-caret-down text-xs text-slate-500"></i>
               </button>
               
-              <div id="themeListPopover" class="absolute left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 z-50 hidden flex flex-col gap-1">
+              <div id="themeListPopover" class="absolute left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 z-50 hidden flex flex-col gap-1 max-h-60 overflow-y-auto">
                 <div data-theme="indigo" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-indigo-50 cursor-pointer transition">
                   <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#6366f1]"></span>Indigo</span>
                 </div>
@@ -370,6 +478,24 @@
                 </div>
                 <div data-theme="slate" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-slate-100 cursor-pointer transition">
                   <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#64748b]"></span>Slate</span>
+                </div>
+                <div data-theme="purple" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-purple-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#a855f7]"></span>Purple</span>
+                </div>
+                <div data-theme="violet" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-violet-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#8b5cf6]"></span>Violet</span>
+                </div>
+                <div data-theme="cyan" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-cyan-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#06b6d4]"></span>Cyan</span>
+                </div>
+                <div data-theme="teal" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-teal-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#14b8a6]"></span>Teal</span>
+                </div>
+                <div data-theme="orange" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-orange-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#f97316]"></span>Orange</span>
+                </div>
+                <div data-theme="fuchsia" class="theme-option flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-fuchsia-50 cursor-pointer transition">
+                  <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#d946ef]"></span>Fuchsia</span>
                 </div>
               </div>
             </div>
@@ -401,7 +527,7 @@
       <div class="moving-dash-border p-4 sm:p-6 mb-4 sm:mb-6 transition-all">
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200/80 bg-gradient-to-r from-slate-50/80 via-indigo-50/30 to-transparent -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 p-4 sm:px-6 rounded-t-[1.25rem]">
           <div class="flex items-center gap-3.5">
-            <img src="favicon.png" alt="Favicon" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-lg shadow-indigo-500/40 dynamic-favicon" onerror="this.onerror=null; this.style.display='none';">
+            <img src="favicon.png" alt="Favicon" class="w-10 h-10 rounded-full object-cover shrink-0 shadow-lg dynamic-favicon" onerror="this.onerror=null; this.style.display='none';">
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Vehicle & Claim Information</h2>
               <p class="text-xs text-slate-500 font-medium">Enter accurate vehicle details and claim reference data</p>
@@ -1168,7 +1294,7 @@
 
     function switchTheme(newTheme, save = true) {
       document.body.setAttribute('data-theme', newTheme);
-      const themes = ['indigo', 'emerald', 'blue', 'rose', 'amber', 'slate'];
+      const themes = ['indigo', 'emerald', 'blue', 'rose', 'amber', 'slate', 'purple', 'violet', 'cyan', 'teal', 'orange', 'fuchsia'];
       
       document.querySelectorAll('*').forEach(el => {
         let cls = el.className;
@@ -1315,10 +1441,24 @@
     }, true);
 
     window.addEventListener('DOMContentLoaded', () => {
+      if (document.fonts) {
+        document.fonts.load('400 3rem "Great Vibes"').then(() => {
+          document.body.classList.add('fonts-loaded');
+        }).catch(() => {
+          document.body.classList.add('fonts-loaded');
+        });
+        setTimeout(() => {
+          document.body.classList.add('fonts-loaded');
+        }, 800);
+      } else {
+        document.body.classList.add('fonts-loaded');
+      }
+
+      window.scrollTo(0, 0);
       updateDynamicFavicons();
-      const savedTheme = localStorage.getItem('gaadi_theme') || 'indigo';
+      const savedTheme = localStorage.getItem('gaadi_theme') || 'rose';
       document.body.setAttribute('data-theme', savedTheme);
-      if (savedTheme !== 'indigo') {
+      if (savedTheme !== 'rose') {
         switchTheme(savedTheme, false);
       }
       const currentThemeDisplay = document.getElementById('currentThemeDisplay');
@@ -1659,6 +1799,7 @@
       uploadedImages = [];
       renderThumbnails();
       statusAlert.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     function sanitizeFilename(name) {
@@ -2146,6 +2287,7 @@
           loadingModal.classList.add('hidden');
           showAlert(`PDF "${fileName}" download ho gayi aur Cloud database me save ho gaya!`, 'success');
           showSuccessPopup(fileName);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }, 600);
 
       } catch (err) {
