@@ -1664,6 +1664,13 @@
       renderThumbnails();
     };
 
+    window.moveToFirst = function(index) {
+      if (index <= 0 || index >= uploadedImages.length) return;
+      const item = uploadedImages.splice(index, 1)[0];
+      uploadedImages.unshift(item);
+      renderThumbnails();
+    };
+
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     const previewSection = document.getElementById('previewSection');
@@ -1752,6 +1759,9 @@
               </button>
             </div>
             <div class="flex items-center gap-1.5">
+              <button type="button" onclick="moveToFirst(${index})" ${index === 0 ? 'disabled class="opacity-40 cursor-not-allowed"' : ''} title="Move to First Page" class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 shadow text-xs font-bold">
+                <i class="ph ph-arrow-line-left"></i>
+              </button>
               <button type="button" onclick="moveImage(${index}, -1)" ${index === 0 ? 'disabled class="opacity-40 cursor-not-allowed"' : ''} title="Move Left" class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 shadow text-xs font-bold">
                 <i class="ph ph-arrow-left"></i>
               </button>
